@@ -2,8 +2,9 @@ const fallbackSiteUrl = "https://ankith-portfolio.vercel.app";
 
 export const siteConfig = {
   name: "Ankith Binagekar",
-  title: "Ankith Binagekar | Software Engineer",
-  description: "AI & Full-Stack Developer building scalable cloud infrastructure.",
+  title: "Ankith Binagekar | Full-Stack Developer",
+  description:
+    "Full-Stack Developer building web applications, REST APIs, and AI-powered products with React, Python, FastAPI, Docker, and AWS.",
   url: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? fallbackSiteUrl),
 };
 

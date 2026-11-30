@@ -1,8 +1,26 @@
 import { cn } from "@/lib/utils";
 
-export function Badge({ children, className }: { children: React.ReactNode; className?: string }) {
+interface BadgeProps {
+  children: React.ReactNode;
+  className?: string;
+  variant?: "default" | "accent" | "subtle";
+}
+
+export function Badge({ children, className, variant = "default" }: BadgeProps) {
+  const variants = {
+    default: "border-border bg-surface text-foreground/85",
+    accent: "border-accent/30 bg-accent/10 text-accent-soft",
+    subtle: "border-border/70 bg-background/80 text-muted-foreground",
+  };
+
   return (
-    <span className={cn("inline-flex items-center rounded-full border border-border bg-card px-2.5 py-1 text-[11px] md:text-[12px] font-mono font-medium uppercase tracking-wide text-foreground/80 transition-all hover:text-foreground hover:border-accent/50 hover:shadow-[0_0_10px_rgba(20,184,166,0.2)]", className)}>
+    <span
+      className={cn(
+        "inline-flex items-center rounded-md border px-2.5 py-1 text-[11.5px] font-mono font-medium tracking-[0.02em] transition-colors duration-200",
+        variants[variant],
+        className
+      )}
+    >
       {children}
     </span>
   );
