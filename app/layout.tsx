@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
@@ -11,6 +11,13 @@ import { socials } from "@/data/socials";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -56,7 +63,6 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: siteConfig.title,
     description: siteConfig.description,
-    // TODO: Add a branded 1200x630 Open Graph image before production launch.
   },
   twitter: {
     card: "summary",
@@ -91,21 +97,28 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${GeistMono.variable} dark antialiased`} style={{ colorScheme: 'dark' }}>
-      <body className="font-sans bg-background text-foreground min-h-screen flex flex-col selection:bg-accent selection:text-background">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${GeistMono.variable} dark antialiased`}
+      style={{ colorScheme: "dark" }}
+    >
+      <body className="font-sans bg-background text-foreground min-h-screen flex flex-col selection:bg-accent/30 selection:text-foreground">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
         />
         <a
           href="#main-content"
-          className="sr-only fixed left-6 top-6 z-[60] rounded-md bg-background px-4 py-2 text-sm font-medium text-foreground shadow-lg ring-1 ring-border focus:not-sr-only focus:outline-none focus:ring-2 focus:ring-accent"
+          className="sr-only fixed left-6 top-6 z-[60] rounded-lg bg-surface px-4 py-2 text-sm font-medium text-foreground shadow-lg ring-1 ring-border focus:not-sr-only focus:outline-none focus:ring-2 focus:ring-accent"
         >
           Skip to main content
         </a>
         <MotionProvider>
           <Header />
-          <main id="main-content" className="flex-grow">{children}</main>
+          <main id="main-content" className="flex-grow">
+            {children}
+          </main>
           <Footer />
         </MotionProvider>
       </body>

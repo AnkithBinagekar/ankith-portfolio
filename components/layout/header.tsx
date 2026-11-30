@@ -2,47 +2,67 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Menu, X, FileText } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Menu, X, FileText, ArrowUpRight } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { AnimatePresence, motion } from "framer-motion";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { navItems } from "@/components/layout/navigation";
+import { easeOutExpo } from "@/config/animations";
 import { socials } from "@/data/socials";
-import { AnimatePresence, motion } from "framer-motion";
-
-
+import { cn } from "@/lib/utils";
 
 export function Header() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [activeSection, setActiveSection] = useState<string>("home");
   const menuRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const shouldRestoreFocusRef = useRef(false);
 
+  const isProjectPage = pathname?.startsWith("/projects");
+  const currentActive = isProjectPage ? "projects" : activeSection;
+
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 16);
 
-    // Intersection Observer for Active Section
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-50% 0px -50% 0px" }
-    );
+      if (pathname !== "/") return;
 
-    document.querySelectorAll("section[id]").forEach((section) => observer.observe(section));
+      if (window.scrollY < 160) {
+        setActiveSection("home");
+        return;
+      }
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      observer.disconnect();
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight - scrollBottom < 80) {
+        setActiveSection("contact");
+        return;
+      }
+
+      const sectionIds = navItems.map((item) => item.id);
+      const offset = 160;
+      let matched = "home";
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= offset) {
+          matched = id;
+        }
+      }
+
+      setActiveSection(matched);
     };
-  }, []);
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [pathname]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -50,7 +70,6 @@ export function Header() {
         menuButtonRef.current?.focus();
         shouldRestoreFocusRef.current = false;
       }
-
       return;
     }
 
@@ -65,7 +84,6 @@ export function Header() {
     };
 
     document.addEventListener("keydown", handleKeyDown);
-
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
@@ -74,103 +92,192 @@ export function Header() {
     setIsOpen(false);
   };
 
-  const navLinks = [
-    { name: "About", href: "#about", id: "about" },
-    { name: "Experience", href: "#experience", id: "experience" },
-    { name: "Projects", href: "#projects", id: "projects" },
-  ];
-
   return (
     <header
       className={cn(
-        "fixed top-0 z-50 w-full transition-all duration-500 border-b border-transparent",
+        "sticky top-0 z-50 w-full transition-all duration-300 border-b",
         scrolled
-          ? "bg-background/60 backdrop-blur-xl border-border/40 shadow-[0_4px_30px_rgba(0,0,0,0.1)] supports-[backdrop-filter]:bg-background/40"
-          : "bg-transparent py-2"
+          ? "bg-background/80 backdrop-blur-xl border-border/80"
+          : "bg-background/60 backdrop-blur-md border-transparent"
       )}
     >
-      <Container className="flex h-16 items-center justify-between">
-        <Link href="/" className="font-bold tracking-tighter text-lg text-foreground hover:text-accent transition-all z-50">
-          Ankith Binagekar
+      <Container className="flex h-16 items-center justify-between gap-6">
+        <Link
+          href="/#home"
+          onClick={() => {
+            if (pathname === "/") setActiveSection("home");
+          }}
+          className="font-heading text-[18px] font-bold tracking-[0.06em] text-foreground transition-colors hover:text-foreground/90 shrink-0"
+        >
+          ANKITH<span className="text-accent">.</span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
-          <ul className="flex items-center gap-1 bg-card/30 rounded-full px-4 py-1.5 border border-border/40 backdrop-blur-md">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <Link
-                  href={link.href}
-                  aria-current={activeSection === link.id ? "location" : undefined}
-                  className={cn(
-                    "px-3 py-1.5 rounded-full text-[14.5px] font-medium transition-all duration-300",
-                    activeSection === link.id
-                      ? "bg-accent/10 text-accent"
-                      : "text-muted-foreground hover:text-foreground hover:bg-card/50"
-                  )}
-                >
-                  {link.name}
-                </Link>
-              </li>
-            ))}
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center">
+          <ul className="flex items-center gap-1 rounded-full border border-border/80 bg-surface/80 p-1">
+            {navItems.map((item) => {
+              const isActive = currentActive === item.id;
+              return (
+                <li key={item.id} className="relative">
+                  <Link
+                    href={item.href}
+                    aria-current={isActive ? "location" : undefined}
+                    className={cn(
+                      "relative z-10 block px-3.5 py-1.5 rounded-full text-[13.5px] font-medium transition-colors duration-200",
+                      isActive
+                        ? "text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        transition={{ duration: 0.3, ease: easeOutExpo }}
+                        className="absolute inset-0 -z-10 rounded-full bg-surface-elevated border border-border-strong/70"
+                      />
+                    )}
+                    {item.name}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
-
-          <div className="flex items-center gap-4">
-            <a href={socials.links[0].url} target="_blank" rel="noreferrer" aria-label="GitHub (opens in a new tab)" className="text-muted-foreground hover:text-foreground transition-colors">
-              <FaGithub aria-hidden="true" size={18} />
-            </a>
-            <a href={socials.links[1].url} target="_blank" rel="noreferrer" aria-label="LinkedIn (opens in a new tab)" className="text-muted-foreground hover:text-foreground transition-colors">
-              <FaLinkedin aria-hidden="true" size={18} />
-            </a>
-            <Button asChild variant="secondary" size="sm" className="gap-2 bg-card/50 backdrop-blur-sm rounded-full px-4">
-              <a href="/Ankith-Binagekar.pdf" target="_blank" rel="noreferrer" aria-label="Resume (opens in a new tab)">
-                <FileText aria-hidden="true" size={14} />
-                Resume
-              </a>
-            </Button>
-          </div>
         </nav>
+
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <a
+            href={socials.links[0].url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub (opens in a new tab)"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface transition-colors"
+          >
+            <FaGithub aria-hidden="true" size={17} />
+          </a>
+          <a
+            href={socials.links[1].url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn (opens in a new tab)"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface transition-colors"
+          >
+            <FaLinkedin aria-hidden="true" size={17} />
+          </a>
+          <Button asChild variant="secondary" size="sm" className="rounded-lg">
+            <a
+              href="/Ankith-Binagekar.pdf"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Download Resume (opens in a new tab)"
+            >
+              <FileText aria-hidden="true" size={14} className="text-accent-soft" />
+              Resume
+            </a>
+          </Button>
+        </div>
 
         <button
           ref={menuButtonRef}
           type="button"
-          className="md:hidden z-50 text-muted-foreground hover:text-foreground"
+          className="lg:hidden flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-foreground hover:border-border-strong transition-colors"
           onClick={() => (isOpen ? closeMenu() : setIsOpen(true))}
           aria-controls="mobile-navigation"
           aria-expanded={isOpen}
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
         >
-          {isOpen ? <X aria-hidden="true" size={24} /> : <Menu aria-hidden="true" size={24} />}
+          {isOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
         </button>
       </Container>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 w-full bg-background/95 backdrop-blur-xl border-b border-border p-6 md:hidden shadow-2xl"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: easeOutExpo }}
+            className="lg:hidden absolute top-full left-0 w-full bg-background/95 backdrop-blur-xl border-b border-border shadow-2xl"
           >
-            <nav ref={menuRef} id="mobile-navigation" aria-label="Mobile navigation" className="flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => closeMenu(false)}
-                  aria-current={activeSection === link.id ? "location" : undefined}
-                  className="px-4 py-3 rounded-lg text-lg font-medium text-muted-foreground hover:text-foreground hover:bg-card/50 transition-colors"
-                >
-                  {link.name}
-                </Link>
-              ))}
-              <div className="pt-4 mt-2 border-t border-border flex justify-center">
-                <Button asChild variant="primary" size="lg" className="w-full gap-2 rounded-xl">
-                  <a href="/Ankith-Binagekar.pdf" target="_blank" rel="noreferrer" aria-label="Download resume (opens in a new tab)" onClick={() => closeMenu(false)}>
-                    <FileText aria-hidden="true" size={18} /> Download Resume
-                  </a>
-                </Button>
-              </div>
-            </nav>
+            <Container className="py-5">
+              <nav
+                ref={menuRef}
+                id="mobile-navigation"
+                aria-label="Mobile navigation"
+                className="flex flex-col gap-1"
+              >
+                {navItems.map((item, idx) => {
+                  const isActive = currentActive === item.id;
+                  return (
+                    <Link
+                      key={item.id}
+                      href={item.href}
+                      onClick={() => closeMenu(false)}
+                      aria-current={isActive ? "location" : undefined}
+                      className={cn(
+                        "flex items-center justify-between px-3.5 py-3 rounded-xl text-[15px] font-medium transition-colors",
+                        isActive
+                          ? "bg-surface text-foreground border border-border"
+                          : "text-muted-foreground hover:text-foreground hover:bg-surface/60"
+                      )}
+                    >
+                      <span className="flex items-center gap-3">
+                        <span className="font-mono text-[11px] text-muted-foreground/70">
+                          0{idx + 1}
+                        </span>
+                        {item.name}
+                      </span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-full bg-accent"
+                        />
+                      )}
+                    </Link>
+                  );
+                })}
+
+                <div className="mt-4 pt-4 border-t border-border flex flex-col gap-3">
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={socials.links[0].url}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => closeMenu(false)}
+                      aria-label="GitHub (opens in a new tab)"
+                      className="flex-1 flex items-center justify-center gap-2 h-10 rounded-lg border border-border bg-surface text-sm font-medium text-foreground hover:border-border-strong transition-colors"
+                    >
+                      <FaGithub aria-hidden="true" size={16} />
+                      GitHub
+                      <ArrowUpRight aria-hidden="true" size={14} className="text-muted-foreground" />
+                    </a>
+                    <a
+                      href={socials.links[1].url}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => closeMenu(false)}
+                      aria-label="LinkedIn (opens in a new tab)"
+                      className="flex-1 flex items-center justify-center gap-2 h-10 rounded-lg border border-border bg-surface text-sm font-medium text-foreground hover:border-border-strong transition-colors"
+                    >
+                      <FaLinkedin aria-hidden="true" size={16} />
+                      LinkedIn
+                      <ArrowUpRight aria-hidden="true" size={14} className="text-muted-foreground" />
+                    </a>
+                  </div>
+
+                  <Button asChild variant="primary" size="md" className="w-full rounded-lg">
+                    <a
+                      href="/Ankith-Binagekar.pdf"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Download resume (opens in a new tab)"
+                      onClick={() => closeMenu(false)}
+                    >
+                      <FileText aria-hidden="true" size={16} />
+                      Download Resume
+                    </a>
+                  </Button>
+                </div>
+              </nav>
+            </Container>
           </motion.div>
         )}
       </AnimatePresence>
