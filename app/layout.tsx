@@ -5,6 +5,10 @@ import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MotionProvider } from "@/components/providers/motion-provider";
+import { InterfaceProvider } from "@/components/providers/interface-provider";
+import { CommandPalette } from "@/components/ui/command-palette";
+import { InteractiveTerminal } from "@/components/ui/interactive-terminal";
+import { SiteChrome } from "@/components/ui/site-chrome";
 import { serializeJsonLd, siteConfig } from "@/lib/site";
 import { socials } from "@/data/socials";
 
@@ -34,12 +38,13 @@ export const metadata: Metadata = {
   publisher: siteConfig.name,
   keywords: [
     "Ankith Binagekar",
-    "Software Engineer",
-    "AI Engineer",
     "Full-Stack Developer",
     "Backend Engineer",
+    "AI & Machine Learning",
     "React",
     "FastAPI",
+    "Python",
+    "Docker",
     "AWS",
   ],
   alternates: {
@@ -83,7 +88,7 @@ export default function RootLayout({
         "@type": "Person",
         name: siteConfig.name,
         url: siteConfig.url.toString(),
-        jobTitle: "Software Engineer",
+        jobTitle: "Full-Stack Developer",
         email: socials.email,
         sameAs: socials.links.map((link) => link.url),
       },
@@ -110,16 +115,21 @@ export default function RootLayout({
         />
         <a
           href="#main-content"
-          className="sr-only fixed left-6 top-6 z-[60] rounded-lg bg-surface px-4 py-2 text-sm font-medium text-foreground shadow-lg ring-1 ring-border focus:not-sr-only focus:outline-none focus:ring-2 focus:ring-accent"
+          className="sr-only fixed left-6 top-6 z-[80] rounded-lg bg-surface px-4 py-2 text-sm font-medium text-foreground shadow-lg ring-1 ring-border focus:not-sr-only focus:outline-none focus:ring-2 focus:ring-accent"
         >
           Skip to main content
         </a>
         <MotionProvider>
-          <Header />
-          <main id="main-content" className="flex-grow">
-            {children}
-          </main>
-          <Footer />
+          <InterfaceProvider>
+            <SiteChrome />
+            <Header />
+            <main id="main-content" className="flex-grow">
+              {children}
+            </main>
+            <Footer />
+            <CommandPalette />
+            <InteractiveTerminal />
+          </InterfaceProvider>
         </MotionProvider>
       </body>
     </html>
