@@ -30,7 +30,7 @@ export function Skills() {
     <Section id="skills" className="border-b border-border bg-surface/40">
       <Container>
         <SectionHeader
-          label="03 / Skills"
+          label="05 / Skills"
           title="Technical Capabilities"
           description="Languages, frameworks, cloud tooling, databases, and computer science fundamentals used across my internship and projects."
         />

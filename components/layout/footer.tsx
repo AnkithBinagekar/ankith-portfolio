@@ -12,16 +12,23 @@ export function Footer() {
     <footer className="w-full border-t border-border bg-background">
       <Container className="py-12 md:py-16">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-border/70">
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             <Link
               href="/#home"
-              className="font-heading text-[20px] font-bold tracking-[0.06em] text-foreground inline-block"
+              className="group inline-flex items-center gap-2.5"
             >
-              ANKITH<span className="text-accent">.</span>
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-7 items-center justify-center rounded-md border border-border-strong/80 bg-surface font-mono text-[11px] font-semibold text-foreground"
+              >
+                AB
+              </span>
+              <span className="font-heading text-[16px] font-bold tracking-[0.06em] text-foreground">
+                ANKITH BINAGEKAR<span className="text-accent">.</span>
+              </span>
             </Link>
             <p className="text-[14px] text-muted-foreground max-w-xs">
-              Building scalable web applications, backend systems, and practical
-              AI solutions.
+              Full-Stack Developer | Backend Engineering | AI &amp; Machine Learning
             </p>
           </div>
 
@@ -44,7 +51,7 @@ export function Footer() {
             <a
               href={`mailto:${socials.email}`}
               aria-label="Send an email"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground hover:text-foreground hover:border-border-strong transition-colors"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground hover:text-foreground hover:border-accent/50 transition-colors"
             >
               <Mail aria-hidden="true" size={16} />
             </a>
@@ -53,7 +60,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub (opens in a new tab)"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground hover:text-foreground hover:border-border-strong transition-colors"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground hover:text-foreground hover:border-accent/50 transition-colors"
             >
               <FaGithub aria-hidden="true" size={16} />
             </a>
@@ -62,7 +69,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn (opens in a new tab)"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground hover:text-foreground hover:border-border-strong transition-colors"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground hover:text-foreground hover:border-accent/50 transition-colors"
             >
               <FaLinkedin aria-hidden="true" size={16} />
             </a>
@@ -71,7 +78,7 @@ export function Footer() {
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12px] font-mono text-muted-foreground/75">
           <p>&copy; {currentYear} Ankith Binagekar. All rights reserved.</p>
-          <p>NEXT.JS · TYPESCRIPT · TAILWIND CSS</p>
+          <p>NEXT.JS 16 · TYPESCRIPT · TAILWIND CSS · FRAMER MOTION</p>
         </div>
       </Container>
     </footer>

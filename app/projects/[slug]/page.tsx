@@ -15,6 +15,7 @@ import {
   ChevronRight,
   Monitor,
   Briefcase,
+  Cpu,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { projects } from "@/data/projects";
@@ -22,7 +23,7 @@ import { Container } from "@/components/ui/container";
 import { H1, H2, Text } from "@/components/ui/typography";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { GestureSyncVisual } from "@/components/ui/gesturesync-visual";
+import { ProjectVisual } from "@/components/ui/project-visuals";
 import { absoluteUrl, serializeJsonLd, siteConfig } from "@/lib/site";
 
 type ProjectPageProps = {
@@ -169,7 +170,9 @@ export default async function EngineeringCaseStudy({
               ) : null}
               {project.affiliation
                 ? `${project.platform} · ${project.affiliation}`
-                : project.platform}
+                : project.context
+                  ? `${project.platform} · ${project.context}`
+                  : project.platform}
             </span>
           </div>
 
@@ -190,18 +193,32 @@ export default async function EngineeringCaseStudy({
           </Text>
 
           {isProfessionalWork && project.affiliation && (
-            <div className="mb-8 max-w-3xl rounded-xl border border-border bg-surface px-5 py-4 text-[13.5px] leading-relaxed text-muted-foreground">
+            <div className="mb-8 max-w-3xl rounded-xl border border-violet/30 bg-violet/[0.06] px-5 py-4 text-[13.5px] leading-relaxed text-muted-foreground">
               <strong className="font-semibold text-foreground">
-                Attribution:
+                Company Attribution:
               </strong>{" "}
-              This case study documents engineering contributions made during my
-              internship at{" "}
+              This case study documents engineering contributions completed
+              during my AI &amp; Full-Stack Developer Internship at{" "}
               <span className="text-foreground font-medium">
                 {project.affiliation}
               </span>
-              . Architecture notes focus on public benchmark workflows and
-              deployment engineering without exposing proprietary code or
+              . Details focus on architecture, deployment automation, and public
+              benchmark workflows without exposing proprietary code or
               confidential patient information.
+            </div>
+          )}
+
+          {project.limitations && project.limitations.length > 0 && (
+            <div className="mb-8 max-w-3xl rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-5 py-4 space-y-2">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-amber-300 font-medium">
+                <AlertTriangle aria-hidden="true" size={13} />
+                Documented Scope &amp; Limitations
+              </span>
+              <ul className="space-y-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
+                {project.limitations.map((item) => (
+                  <li key={item}>• {item}</li>
+                ))}
+              </ul>
             </div>
           )}
 
@@ -230,6 +247,14 @@ export default async function EngineeringCaseStudy({
                   <ExternalLink aria-hidden="true" size={15} className="text-accent-soft" />
                   Live Demo
                 </a>
+              </Button>
+            )}
+            {project.labSystemId && (
+              <Button asChild variant="outline" size="md">
+                <Link href="/#engineering-lab">
+                  <Cpu aria-hidden="true" size={15} className="text-violet-soft" />
+                  Inspect in Engineering Lab
+                </Link>
               </Button>
             )}
           </div>
@@ -265,8 +290,8 @@ export default async function EngineeringCaseStudy({
           {/* Overview */}
           <section id="overview" className="scroll-mt-28 space-y-10">
             <figure className="rounded-2xl border border-border bg-surface p-3 sm:p-4 overflow-hidden">
-              {project.visualType === "gesturesync-architecture" ? (
-                <GestureSyncVisual />
+              {project.visualType ? (
+                <ProjectVisual type={project.visualType} />
               ) : (
                 project.thumbnail && (
                   <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-border/80 bg-background">
@@ -510,7 +535,7 @@ export default async function EngineeringCaseStudy({
                   <span className="font-heading text-xl sm:text-2xl font-semibold text-foreground group-hover:text-accent-soft transition-colors">
                     {isProfessionalWork
                       ? "Back to Work Experience"
-                      : "Back to All Featured Projects"}
+                      : "Back to All Projects"}
                   </span>
                 </div>
                 <ArrowLeft

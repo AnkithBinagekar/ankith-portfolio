@@ -49,7 +49,7 @@ export function Contact() {
 
                 <div>
                   <span className="block font-mono text-[11px] uppercase tracking-[0.18em] text-accent-soft mb-3">
-                    06 / Contact
+                    07 / Contact
                   </span>
                   <H2 className="text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08]">
                     Let&apos;s build something meaningful together.

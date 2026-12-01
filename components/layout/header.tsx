@@ -3,18 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, FileText, ArrowUpRight } from "lucide-react";
+import { Menu, X, FileText, ArrowUpRight, Search, Terminal } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { AnimatePresence, motion } from "framer-motion";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { navItems } from "@/components/layout/navigation";
+import { useInterface } from "@/components/providers/interface-provider";
 import { easeOutExpo } from "@/config/animations";
 import { socials } from "@/data/socials";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const pathname = usePathname();
+  const { toggleCommandPalette, toggleTerminal } = useInterface();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
@@ -97,23 +99,33 @@ export function Header() {
       className={cn(
         "sticky top-0 z-50 w-full transition-all duration-300 border-b",
         scrolled
-          ? "bg-background/80 backdrop-blur-xl border-border/80"
-          : "bg-background/60 backdrop-blur-md border-transparent"
+          ? "bg-background/85 backdrop-blur-xl border-border/90 shadow-[0_8px_32px_-16px_rgba(0,0,0,0.8)]"
+          : "bg-background/65 backdrop-blur-md border-transparent"
       )}
     >
-      <Container className="flex h-16 items-center justify-between gap-6">
+      <Container className="flex h-16 items-center justify-between gap-4">
+        {/* Primary Personal Brand Wordmark + Supporting AB Monogram */}
         <Link
           href="/#home"
           onClick={() => {
             if (pathname === "/") setActiveSection("home");
           }}
-          className="font-heading text-[18px] font-bold tracking-[0.06em] text-foreground transition-colors hover:text-foreground/90 shrink-0"
+          className="group inline-flex items-center gap-2.5 shrink-0"
         >
-          ANKITH<span className="text-accent">.</span>
+          <span
+            aria-hidden="true"
+            className="flex h-7 w-7 items-center justify-center rounded-md border border-border-strong/80 bg-surface font-mono text-[11px] font-semibold tracking-tight text-foreground transition-colors group-hover:border-accent/60 group-hover:text-accent-soft"
+          >
+            AB
+          </span>
+          <span className="font-heading text-[14.5px] sm:text-[15.5px] font-bold tracking-[0.06em] text-foreground transition-colors group-hover:text-foreground/90">
+            ANKITH BINAGEKAR<span className="text-accent">.</span>
+          </span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center">
-          <ul className="flex items-center gap-1 rounded-full border border-border/80 bg-surface/80 p-1">
+        {/* Primary Desktop Navigation */}
+        <nav aria-label="Primary navigation" className="hidden xl:flex items-center">
+          <ul className="flex items-center gap-0.5 rounded-full border border-border/80 bg-surface/85 p-1 backdrop-blur-md">
             {navItems.map((item) => {
               const isActive = currentActive === item.id;
               return (
@@ -122,7 +134,7 @@ export function Header() {
                     href={item.href}
                     aria-current={isActive ? "location" : undefined}
                     className={cn(
-                      "relative z-10 block px-3.5 py-1.5 rounded-full text-[13.5px] font-medium transition-colors duration-200",
+                      "relative z-10 block px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors duration-200",
                       isActive
                         ? "text-foreground"
                         : "text-muted-foreground hover:text-foreground"
@@ -132,7 +144,7 @@ export function Header() {
                       <motion.span
                         layoutId="nav-active-pill"
                         transition={{ duration: 0.3, ease: easeOutExpo }}
-                        className="absolute inset-0 -z-10 rounded-full bg-surface-elevated border border-border-strong/70"
+                        className="absolute inset-0 -z-10 rounded-full bg-surface-elevated border border-border-strong/80"
                       />
                     )}
                     {item.name}
@@ -143,25 +155,31 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
-          <a
-            href={socials.links[0].url}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub (opens in a new tab)"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface transition-colors"
+        {/* Desktop Command, Terminal & Resume Actions */}
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={toggleCommandPalette}
+            aria-label="Open command palette (Ctrl+K)"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-surface/90 px-3 text-[12.5px] text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground cursor-pointer"
           >
-            <FaGithub aria-hidden="true" size={17} />
-          </a>
-          <a
-            href={socials.links[1].url}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn (opens in a new tab)"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface transition-colors"
+            <Search aria-hidden="true" size={13} className="text-accent-soft" />
+            <span className="hidden xl:inline">Search</span>
+            <kbd className="rounded border border-border-strong/80 bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+              Ctrl K
+            </kbd>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTerminal}
+            aria-label="Open interactive terminal"
+            title="Interactive Terminal"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface/90 text-muted-foreground transition-colors hover:border-violet/50 hover:text-violet-soft cursor-pointer"
           >
-            <FaLinkedin aria-hidden="true" size={17} />
-          </a>
+            <Terminal aria-hidden="true" size={15} />
+          </button>
+
           <Button asChild variant="secondary" size="sm" className="rounded-lg">
             <a
               href="/Ankith-Binagekar.pdf"
@@ -175,17 +193,29 @@ export function Header() {
           </Button>
         </div>
 
-        <button
-          ref={menuButtonRef}
-          type="button"
-          className="lg:hidden flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-foreground hover:border-border-strong transition-colors"
-          onClick={() => (isOpen ? closeMenu() : setIsOpen(true))}
-          aria-controls="mobile-navigation"
-          aria-expanded={isOpen}
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-        >
-          {isOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
-        </button>
+        {/* Mobile Actions */}
+        <div className="flex xl:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleCommandPalette}
+            aria-label="Open command palette"
+            className="lg:hidden flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground hover:text-foreground hover:border-border-strong transition-colors cursor-pointer"
+          >
+            <Search aria-hidden="true" size={17} />
+          </button>
+
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-foreground hover:border-border-strong transition-colors cursor-pointer"
+            onClick={() => (isOpen ? closeMenu() : setIsOpen(true))}
+            aria-controls="mobile-navigation"
+            aria-expanded={isOpen}
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          >
+            {isOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
+          </button>
+        </div>
       </Container>
 
       <AnimatePresence>
@@ -195,7 +225,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: easeOutExpo }}
-            className="lg:hidden absolute top-full left-0 w-full bg-background/95 backdrop-blur-xl border-b border-border shadow-2xl"
+            className="xl:hidden absolute top-full left-0 w-full bg-background/95 backdrop-blur-xl border-b border-border shadow-2xl"
           >
             <Container className="py-5">
               <nav
@@ -213,7 +243,7 @@ export function Header() {
                       onClick={() => closeMenu(false)}
                       aria-current={isActive ? "location" : undefined}
                       className={cn(
-                        "flex items-center justify-between px-3.5 py-3 rounded-xl text-[15px] font-medium transition-colors",
+                        "flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[15px] font-medium transition-colors",
                         isActive
                           ? "bg-surface text-foreground border border-border"
                           : "text-muted-foreground hover:text-foreground hover:bg-surface/60"
@@ -236,6 +266,31 @@ export function Header() {
                 })}
 
                 <div className="mt-4 pt-4 border-t border-border flex flex-col gap-3">
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        closeMenu(false);
+                        toggleCommandPalette();
+                      }}
+                      className="flex items-center justify-center gap-2 h-10 rounded-lg border border-border bg-surface text-sm font-medium text-foreground hover:border-accent/50 transition-colors cursor-pointer"
+                    >
+                      <Search aria-hidden="true" size={14} className="text-accent-soft" />
+                      Command
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        closeMenu(false);
+                        toggleTerminal();
+                      }}
+                      className="flex items-center justify-center gap-2 h-10 rounded-lg border border-border bg-surface text-sm font-medium text-foreground hover:border-violet/50 transition-colors cursor-pointer"
+                    >
+                      <Terminal aria-hidden="true" size={14} className="text-violet-soft" />
+                      Terminal
+                    </button>
+                  </div>
+
                   <div className="flex items-center gap-2">
                     <a
                       href={socials.links[0].url}

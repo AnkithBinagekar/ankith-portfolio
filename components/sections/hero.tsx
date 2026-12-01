@@ -1,34 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Download, MapPin, ArrowUpRight, Layers, Server, Cpu } from "lucide-react";
+import { ArrowRight, Download, MapPin, ArrowUpRight, Sparkles } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { H1, Text } from "@/components/ui/typography";
+import { HeroSystemsVisual } from "@/components/ui/hero-systems-visual";
 import { fadeIn, staggerContainer } from "@/config/animations";
 import { socials } from "@/data/socials";
-
-const focusAreas = [
-  {
-    index: "01",
-    label: "Full-Stack Web",
-    detail: "React.js, TypeScript, Tailwind CSS, REST API Integration",
-    icon: Layers,
-  },
-  {
-    index: "02",
-    label: "Backend & Cloud",
-    detail: "Python, FastAPI, SQL, Docker, AWS EC2 & API Gateway",
-    icon: Server,
-  },
-  {
-    index: "03",
-    label: "AI / ML Products",
-    detail: "NLP, RAG Pipelines, ChromaDB, OCR, Computer Vision",
-    icon: Cpu,
-  },
-];
 
 export function Hero() {
   return (
@@ -36,30 +16,34 @@ export function Hero() {
       id="home"
       className="relative scroll-mt-20 border-b border-border overflow-hidden"
     >
-      {/* Subtle technical grid & restrained top accent glow */}
+      {/* Subtle architectural grid & ambient blue/violet atmosphere */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-engineering-grid [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,#000_65%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-engineering-grid [mask-image:radial-gradient(ellipse_80%_65%_at_50%_0%,#000_60%,transparent_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[360px] w-[720px] rounded-full bg-accent/[0.08] blur-[120px]"
+        className="pointer-events-none absolute -top-36 left-[28%] h-[380px] w-[540px] rounded-full bg-accent/[0.09] blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-[12%] h-[320px] w-[420px] rounded-full bg-violet/[0.075] blur-[130px]"
       />
 
-      <Container className="relative z-10 pt-16 pb-20 md:pt-24 md:pb-28 lg:pt-28 lg:pb-32">
+      <Container className="relative z-10 pt-14 pb-20 md:pt-24 md:pb-28 lg:pt-28 lg:pb-32">
         <motion.div
           variants={staggerContainer}
           initial="initial"
           animate="animate"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-end"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center"
         >
           {/* Left Primary Editorial Column */}
-          <div className="lg:col-span-8 flex flex-col items-start">
+          <div className="lg:col-span-7 flex flex-col items-start">
             <motion.div
               variants={fadeIn}
-              className="mb-8 flex flex-wrap items-center gap-3"
+              className="mb-7 flex flex-wrap items-center gap-2.5"
             >
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-border bg-surface px-3.5 py-1.5 text-[12px] font-mono text-foreground/90">
+              <span className="inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/90 px-3.5 py-1.5 text-[12px] font-mono text-foreground/90 backdrop-blur-sm">
                 <span aria-hidden="true" className="relative flex h-2 w-2 items-center justify-center">
                   <span className="absolute inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400/50 motion-safe:animate-ping" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -67,29 +51,35 @@ export function Hero() {
                 Open to Opportunities
               </span>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-[12px] font-mono text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background/70 px-3 py-1.5 text-[12px] font-mono text-muted-foreground">
                 <MapPin aria-hidden="true" size={13} className="text-accent-soft" />
                 {socials.location}
               </span>
             </motion.div>
 
-            <motion.p
+            <motion.div
               variants={fadeIn}
-              className="mb-4 font-mono text-[12px] uppercase tracking-[0.2em] text-muted-foreground"
+              className="mb-4 flex flex-wrap items-center gap-2.5 font-mono text-[11.5px] uppercase tracking-[0.18em] text-muted-foreground"
             >
-              Ankith Binagekar — Full-Stack Developer
-            </motion.p>
+              <span className="text-foreground font-semibold">ANKITH BINAGEKAR</span>
+              <span aria-hidden="true" className="text-border-strong">
+                /
+              </span>
+              <span className="text-accent-soft">
+                Full-Stack · Backend · AI &amp; ML
+              </span>
+            </motion.div>
 
             <motion.div variants={fadeIn}>
               <H1 className="max-w-3xl">
                 Building intelligent products.{" "}
                 <span className="text-muted-foreground">
                   From interfaces to{" "}
-                  <span className="text-foreground relative">
+                  <span className="text-foreground relative inline-block">
                     AI systems
                     <span
                       aria-hidden="true"
-                      className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-accent via-accent-soft to-transparent"
+                      className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-accent via-violet-soft to-transparent"
                     />
                   </span>
                   .
@@ -97,8 +87,8 @@ export function Hero() {
               </H1>
             </motion.div>
 
-            <motion.div variants={fadeIn} className="mt-7 max-w-2xl">
-              <Text muted className="text-[16.5px] md:text-[18px] leading-[1.7]">
+            <motion.div variants={fadeIn} className="mt-7 max-w-xl">
+              <Text muted className="text-[16.5px] md:text-[17.5px] leading-[1.72]">
                 Full-Stack Developer with internship and project experience
                 building web applications, REST APIs, and AI-powered products
                 using React, Python, FastAPI, SQL databases, Docker, and AWS.
@@ -131,11 +121,18 @@ export function Hero() {
                   Download Resume
                 </a>
               </Button>
+
+              <Button asChild variant="ghost" size="lg" className="hidden sm:inline-flex">
+                <a href="#engineering-lab">
+                  <Sparkles aria-hidden="true" size={15} className="text-violet-soft" />
+                  Engineering Lab
+                </a>
+              </Button>
             </motion.div>
 
             <motion.div
               variants={fadeIn}
-              className="mt-8 flex items-center gap-5 pt-6 border-t border-border/70 w-full max-w-md"
+              className="mt-8 flex flex-wrap items-center gap-5 pt-6 border-t border-border/70 w-full max-w-md"
             >
               <a
                 href={socials.links[0].url}
@@ -168,61 +165,20 @@ export function Hero() {
                   className="text-muted-foreground/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-soft"
                 />
               </a>
+              <span aria-hidden="true" className="h-3.5 w-px bg-border" />
+              <span className="font-mono text-[11.5px] text-muted-foreground/80">
+                B.E. IT · PCCE (Jul 2026)
+              </span>
             </motion.div>
           </div>
 
-          {/* Right Architectural Engineering Index */}
+          {/* Right Interactive Engineering Motif */}
           <motion.aside
             variants={fadeIn}
-            aria-label="Engineering focus overview"
-            className="lg:col-span-4 w-full"
+            aria-label="Interactive engineering stack architecture"
+            className="lg:col-span-5 w-full"
           >
-            <div className="rounded-2xl border border-border bg-surface/90 backdrop-blur-sm overflow-hidden">
-              <div className="flex items-center justify-between border-b border-border px-5 py-3.5 bg-background/50">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                  Engineering Focus
-                </span>
-                <span className="font-mono text-[11px] text-accent-soft">
-                  Full-Stack · AI
-                </span>
-              </div>
-
-              <div className="divide-y divide-border/80">
-                {focusAreas.map((area) => {
-                  const Icon = area.icon;
-                  return (
-                    <div
-                      key={area.index}
-                      className="group px-5 py-4 transition-colors hover:bg-surface-elevated/70"
-                    >
-                      <div className="flex items-center justify-between mb-1.5">
-                        <div className="flex items-center gap-2.5">
-                          <Icon
-                            aria-hidden="true"
-                            size={15}
-                            className="text-accent-soft shrink-0"
-                          />
-                          <span className="font-heading text-[14.5px] font-medium text-foreground">
-                            {area.label}
-                          </span>
-                        </div>
-                        <span className="font-mono text-[11px] text-muted-foreground/60">
-                          {area.index}
-                        </span>
-                      </div>
-                      <p className="font-mono text-[12px] text-muted-foreground leading-relaxed pl-[25px]">
-                        {area.detail}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="border-t border-border px-5 py-3.5 bg-background/40 flex items-center justify-between text-[12px] font-mono">
-                <span className="text-muted-foreground">B.E. IT Graduate</span>
-                <span className="text-foreground/90">PCCE · Jul 2026</span>
-              </div>
-            </div>
+            <HeroSystemsVisual />
           </motion.aside>
         </motion.div>
       </Container>

@@ -16,7 +16,7 @@ export function Education() {
           {/* Left Header Column */}
           <div className="lg:col-span-4">
             <SectionHeader
-              label="05 / Education"
+              label="06 / Education"
               title="Academic Background"
               description="Engineering degree and computer engineering diploma grounded in core CS and software development."
               className="mb-0"
