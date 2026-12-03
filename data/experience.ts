@@ -31,8 +31,8 @@ export const experiences: Experience[] = [
     logo: "/companies/MevreonLogo.webp",
     logoSurface: "dark",
     logoWide: true,
-    location: "Remote (Part-Time)",
-    dateRange: "July 2025 – July 2026",
+    location: "Remote",
+    dateRange: "July 2025 – Present",
     metrics: [
       { value: "3", label: "Healthcare POCs migrated" },
       { value: "4", label: "systemd services automated" },

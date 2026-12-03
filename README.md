@@ -74,7 +74,7 @@ A decoupled MERN application developed for residential society operations, provi
 
 ### Medical Image Segmentation Platform — *Internship Work at Mevreon.ai*
 
-> **Attribution:** This case study documents engineering contributions completed during my **AI & Full-Stack Developer Internship at Mevreon.ai** (July 2025 – July 2026) and is explicitly distinguished from independent personal projects.
+> **Attribution:** This case study documents engineering contributions completed during my **AI & Full-Stack Developer Internship at Mevreon.ai** (July 2025 – Present) and is explicitly distinguished from independent personal projects.
 
 Key engineering contributions covered in the portfolio case study (`/projects/medical-image-segmentation`):
 
