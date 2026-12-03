@@ -464,7 +464,7 @@ export const projects: Project[] = [
   {
     id: "medical-image-segmentation",
     slug: "medical-image-segmentation",
-    title: "Medical Image Segmentation & ScanFusion",
+    title: "Medical Image Segmentation & Segmentation-Demo",
     category: "professional",
     filterCategories: [
       "Professional Engineering Work",
@@ -473,12 +473,12 @@ export const projects: Project[] = [
       "Full-Stack",
     ],
     platform: "Internship Engineering Work",
-    context: "AI & Full-Stack Developer Intern · Jul 2025 – Jul 2026",
+    context: "AI & Full-Stack Developer Intern · July 2025 – Present",
     affiliation: "Mevreon.ai",
     summary:
-      "Containerized medical imaging, ScanFusion visualization, and oncology inference workflows engineered during my internship at Mevreon.ai.",
+      "Containerized medical imaging, Segmentation-Demo visualization, and oncology inference workflows engineered during my internship at Mevreon.ai.",
     description:
-      "Professional engineering work contributed during my AI & Full-Stack Developer Internship at Mevreon.ai—migrating healthcare proof-of-concepts (including Medical Image Segmentation and ScanFusion workflows) from Streamlit to containerized React and FastAPI inference services on AWS EC2 with automated Linux systemd service management.",
+      "Professional engineering work contributed during my AI & Full-Stack Developer Internship at Mevreon.ai—migrating healthcare proof-of-concepts (including Medical Image Segmentation and Segmentation-Demo workflows) from Streamlit to containerized React and FastAPI inference services on AWS EC2 with automated Linux systemd service management.",
     technologies: [
       "React",
       "FastAPI",
@@ -505,7 +505,7 @@ export const projects: Project[] = [
       problem:
         "Early healthcare proof-of-concepts relied on Streamlit prototypes and temporary ngrok tunnels, which introduced UI instability on heavy 3D MRI volumes and required roughly 30 minutes of manual SSH, backend, and tunnel setup after each EC2 reboot.",
       solution:
-        "During my internship at Mevreon.ai, I contributed to migrating 3 healthcare proof-of-concepts—spanning Medical Image Segmentation and ScanFusion workflows—to a decoupled React and FastAPI architecture containerized on AWS EC2 behind AWS API Gateway and an Elastic IP, alongside 4 Linux systemd services automating post-boot startup.",
+        "During my internship at Mevreon.ai, I contributed to migrating 3 healthcare proof-of-concepts—spanning Medical Image Segmentation and Segmentation-Demo workflows—to a decoupled React and FastAPI architecture containerized on AWS EC2 behind AWS API Gateway and an Elastic IP, alongside 4 Linux systemd services automating post-boot startup.",
       technicalDecisions: [
         "Containerized FastAPI and MONAI SegResNet inference services with Docker on AWS EC2 to process 4-modality MRI datasets reliably.",
         "Replaced temporary ngrok tunnels with AWS API Gateway and an Elastic IP for consistent frontend-backend integration.",
@@ -525,7 +525,7 @@ export const projects: Project[] = [
       ],
     },
     detailedTechStack: [
-      { category: "Frontend", items: ["React", "Interactive Dashboards", "ScanFusion UI"] },
+      { category: "Frontend", items: ["React", "Interactive Dashboards", "Segmentation-Demo UI"] },
       { category: "Backend", items: ["FastAPI", "Python", "REST APIs"] },
       { category: "AI / ML", items: ["PyTorch", "MONAI SegResNet"] },
       {

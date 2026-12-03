@@ -222,7 +222,7 @@ export function Experience() {
                             href={`/projects/${job.relatedCaseStudySlug}`}
                             className="inline-flex items-center gap-1.5 font-mono text-[12px] text-accent-soft hover:text-foreground transition-colors group/link"
                           >
-                            <span>ScanFusion &amp; Medical Imaging Case Study</span>
+                            <span>Segmentation-Demo &amp; Medical Imaging Case Study</span>
                             <ArrowRight
                               aria-hidden="true"
                               size={13}
